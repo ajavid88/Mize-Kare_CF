@@ -1,0 +1,10 @@
+# Docker Compose برای اجرای محلی cfnew-panel
+# روی Render نیازی به این فایل نیست؛ render.yaml کافی است.
+services:
+  panel:
+    build: .
+    restart: unless-stopped
+    environment:
+      w: ${w:-}
+    ports:
+      - "127.0.0.1:3100:3100"

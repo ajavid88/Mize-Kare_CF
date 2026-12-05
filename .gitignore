@@ -1,0 +1,10 @@
+node_modules/
+.vercel/
+.env
+.env.*
+!.env.example
+dist/
+.DS_Store
+*.log
+# theme.css از پیش ساخته و برای اجرای روی Render نیاز است؛ آن را commit کنید.
+# فقط اگر src/styles/theme.tailwind.css را تغییر دادید، npm run build:css را اجرا و خروجی را commit کنید.

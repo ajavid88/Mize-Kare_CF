@@ -1,0 +1,26 @@
+# Render Blueprint برای دیپلوی یک‌کلیکی cfnew-panel
+# مستندات: https://render.com/docs/blueprint-spec
+services:
+  - type: web
+    name: cfnew-panel
+    runtime: node
+    # اگر طرح رایگان برای حساب شما فعال نباشد، در داشبورد به starter تغییر دهید.
+    plan: free
+    branch: main
+    # theme.css از پیش در repo ساخته و commit شده؛ npm install فقط برای اطمینان از node_modules است.
+    # وابستگی runtime نداریم (فقط ماژول‌های built-in Node)؛ بنابراین build سبک است.
+    buildCommand: npm install
+    startCommand: npm start
+    # مسیر سلامت برای Render health check؛ توسط server.mjs پیاده‌سازی شده.
+    healthCheckPath: /health
+    # دیپلوی خودکار هنگام push به main
+    autoDeploy: true
+    envVars:
+      # w: اختیاری. خالی = پنل عمومی (هر کس با Worker و UUID خود وارد شود).
+      # اگر می‌خواهید فقط یک Worker خاص مدیریت شود، در داشبورد Render مقدار دهید،
+      # مثلاً: w=https://your-worker.example.com
+      - key: w
+        sync: false
+      # NODE_ENV روی production تنظیم می‌شود تا رفتار پایدار باشد.
+      - key: NODE_ENV
+        value: production
